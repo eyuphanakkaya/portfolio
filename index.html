@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyüphan Akkaya — iOS Developer</title>
+<meta name="claude:search" content="A personal portfolio site for an iOS developer, built around a working iPhone home screen: visitors tap app icons to open each project's case study inside the phone. It also has a clear Clean Architecture layer diagram, a career timeline with a GitHub contribution graph a 'view my CV' button that opens the original CV in a pop-up with a download button, an English/Turkish language switch and a terminal-style contact console. Swift-orange and warm black, like a developer portfolio crossed with an iOS simulator.">
+<meta name="description" content="Eyüphan Akkaya is an iOS developer in Istanbul building Swift apps with Clean Architecture and tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Swift orange is the dominant field, warm black is the support, Xcode blue is the sharp accent. */
+:root{color-scheme:light dark;
+  --sw:light-dark(#F05138,#E4482F);--swd:light-dark(#C93A23,#B8331F);
+  --bg:light-dark(#FFF6F1,#120B08);--card:light-dark(#FFFFFF,#1D130F);
+  --ink:light-dark(#1A0E0A,#FBEDE6);--mute:light-dark(#6B5A53,#B9A79F);
+  --rule:light-dark(#EEDDD4,#33241E);--blue:light-dark(#2F5BFF,#86A1FF);
+  --night:#120B08;--on:#1A0E0A;
+  --disp:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.band{padding-block:clamp(44px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h2{font:800 clamp(2rem,4.4vw,3.25rem)/1.05 var(--disp);font-stretch:88%;letter-spacing:-.02em;margin:0 0 14px}
+.lead{max-width:62ch;margin:0 0 40px;color:var(--mute);font-size:1.06rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:var(--sw);color:var(--on);border-bottom:2px solid var(--on)}
+.top .in{display:flex;align-items:center;gap:16px;height:60px;padding-inline:max(5vw,16px);max-width:none}
+.mark{font:600 .95rem var(--mono);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mark svg{flex:none}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.top nav a{text-decoration:none;font-weight:600;font-size:.93rem;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:var(--on);color:#fff}
+.lang{display:flex;border:2px solid var(--on);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;min-height:36px;min-width:44px;font:700 .82rem var(--mono);cursor:pointer;color:var(--on)}
+.lang button[aria-pressed=true]{background:var(--on);color:#fff}
+@media(max-width:620px){.top nav a.opt{display:none}.mark{font-size:0;gap:0}}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="mark" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 18.3c-2.6 1.5-6.2 1.7-9.8.1A15 15 0 0 1 1.6 13c.8.6 1.6 1.1 2.5 1.5 3.7 1.7 7.4 1.6 10 0-3.7-2.8-6.8-6.5-9.2-9.5-.5-.5-.9-1.1-1.2-1.6 2.9 2.6 7.4 5.9 9 6.8C9.3 6.6 6.4 2.4 6.5 2.5c5.5 5.6 10.6 8.7 10.6 8.7l.5.3c.1-.3.2-.7.3-1 .8-3.1-.1-6.6-2.2-9.5 4.8 2.9 7.6 8.3 6.4 12.9l-.1.4c2.4 3 1.8 6.2 1.5 5.6-1.3-2.5-3.7-1.7-4.9-1.2z" fill="currentColor"/></svg>eyuphan.swift</a>
+    <nav aria-label="Sections">
+      <a href="#apps" data-i="nApps">Apps</a>
+      <a class="opt" href="#architecture" data-i="nArch">Architecture</a>
+      <a href="#log" data-i="nLog">Journey</a>
+      <a href="#contact" data-i="nCt">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-tr" aria-pressed="false">TR</button></div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--sw);color:var(--on);position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
+.hero::before{content:"";position:absolute;right:-12vw;top:-30%;width:70vw;height:160%;background:radial-gradient(closest-side,rgba(255,214,190,.55),rgba(255,214,190,0));pointer-events:none}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
+.hi{font:600 .98rem var(--mono);display:inline-flex;align-items:center;gap:10px;background:var(--on);color:#fff;padding:8px 14px;border-radius:999px;margin:0 0 26px}
+.hi i{width:9px;height:9px;border-radius:50%;background:#34C759;box-shadow:0 0 0 4px rgba(52,199,89,.25)}
+.hero h1{font:900 clamp(3.2rem,9.6vw,7.6rem)/.88 var(--disp);font-stretch:72%;letter-spacing:-.035em;margin:0 0 26px;text-transform:none}
+.hero h1 span{display:block;font-stretch:125%;font-weight:800;font-size:.42em;letter-spacing:-.02em;margin-top:.28em}
+.hero p{font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:46ch;margin:0 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;border:2px solid var(--on);text-decoration:none;font-weight:700;background:transparent;cursor:pointer}
+.btn.dark{background:var(--on);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--on)}
+.btn.dark:hover{box-shadow:0 6px 0 var(--swd)}
+.hero .hint{font:500 .92rem var(--mono);display:flex;align-items:center;gap:10px;margin:28px 0 0}
+.hint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.hint svg{transform:rotate(90deg);animation:none}}
+</style>
+<section class="hero band" id="top" aria-label="Introduction">
+  <div class="in">
+    <div>
+      <p class="hi"><i aria-hidden="true"></i><span data-i="hHi">Open to iOS roles · Istanbul or remote</span></p>
+      <h1>Eyüphan<br>Akkaya<span data-i="hRole">iOS developer.</span></h1>
+      <p data-i="hLede">2.5+ years building production apps, including one with 100K+ downloads. I write Swift with Clean Architecture and tests, and I ship my own apps to the App Store. This page is built like one of them: the phone works, so go ahead and tap an app.</p>
+      <div class="acts">
+        <a class="btn dark" href="#contact" data-i="hBtn1">Get in touch</a>
+        <button class="btn" type="button" data-cv data-i="hBtn2">View my CV</button>
+      </div>
+      <p class="hint"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7h18M13 1l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="hHint">Every icon opens the story behind that app</span></p>
+    </div>
+
+<style>
+.stage{display:flex;justify-content:center;padding-bottom:8px}
+.phone{position:relative;width:min(318px,86vw);aspect-ratio:9/19.3;border-radius:54px;padding:11px;background:linear-gradient(150deg,#3a3532,#0d0b0a 45%,#2b2725);box-shadow:inset 0 0 0 1.5px #6a625d,inset 0 0 0 4px #141110,0 40px 60px -28px rgba(60,10,0,.65),0 0 0 2px var(--on);transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.9,.25,1.1)}
+.phone:hover,.phone.live{transform:rotate(0)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:#2a2523;left:-5px}
+.phone::before{top:22%;height:9%}.phone::after{top:33%;height:9%}
+.scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 70% at 85% 8%,#FFB38F 0%,rgba(255,179,143,0) 55%),radial-gradient(90% 60% at 0% 100%,#5A1A0C 0%,rgba(90,26,12,0) 70%),linear-gradient(170deg,#F57A52,#C8391F 55%,#3B120A)}
+.sb{position:absolute;inset:0 0 auto;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0;font:600 .9rem var(--body);z-index:6;pointer-events:none}
+.di{position:absolute;top:10px;left:50%;transform:translateX(-50%);height:30px;width:96px;border-radius:20px;background:#000;z-index:7;transition:width .5s cubic-bezier(.2,.9,.25,1.2);display:flex;align-items:center;justify-content:flex-end;padding-right:9px;overflow:hidden}
+.di.wide{width:min(118px,38%)}
+.di b{font:600 .72rem var(--body);color:#fff;opacity:0;transition:opacity .25s;white-space:nowrap;margin-right:auto;padding:0 6px 0 10px;overflow:hidden;text-overflow:ellipsis}
+.di.wide b{opacity:1}
+.di i{width:8px;height:8px;border-radius:50%;background:#34C759;flex:none}
+.widget{margin:62px 18px 0;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.widget small{font:600 .72rem var(--body);opacity:.85;display:block}
+.widget strong{font:800 1.35rem/1.1 var(--disp);font-stretch:90%;display:block;margin:2px 0}
+.widget span{font-size:.78rem;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;padding:18px 16px 0}
+.app{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font:500 .68rem/1.1 var(--body);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ic{width:58px;height:58px;max-width:100%;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.ic svg{width:52%;height:52%}
+.app:hover .ic{transform:scale(1.06)}.app:active .ic{transform:scale(.92)}
+.app span{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;position:absolute;left:0;right:0;bottom:112px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i:first-child{background:#fff}
+.dock{position:absolute;left:12px;right:12px;bottom:14px;height:88px;border-radius:32px;background:rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;padding:0 8px}
+.dock .app>span:not(.ic){display:none}
+.view{position:absolute;inset:0;z-index:5;background:#FBF8F6;color:#1A0E0A;border-radius:44px;transform:scale(.1);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.25,1.05),opacity .25s;display:flex;flex-direction:column}
+.view.open{transform:scale(1);opacity:1;pointer-events:auto}
+.vb{flex:1;overflow-y:auto;padding:58px 18px 40px;overscroll-behavior:contain}
+.vh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.vh .ic{width:54px;height:54px;flex:none}
+.vh h3{font:800 1.35rem/1.05 var(--disp);font-stretch:88%;margin:0}
+.vh p{margin:2px 0 0;font-size:.74rem;color:#6B5A53;display:flex;align-items:center;gap:6px}
+.vh p i{width:7px;height:7px;border-radius:50%;flex:none}
+.vb .what{font-size:.84rem;line-height:1.45;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px;padding:0;list-style:none}
+.chips li{font:500 .68rem var(--mono);background:#F1E7E1;padding:4px 7px;border-radius:7px}
+.note{background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;box-shadow:0 1px 0 #EADBD2;font-size:.8rem;line-height:1.45}
+.note b{display:block;font:700 .68rem var(--mono);margin-bottom:2px}
+.note.problem b{color:#D12F1A}.note.fix b{color:#9B2393}.note.result b{color:#2F5BFF}
+.vlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vlinks a{font:600 .76rem var(--body);background:#1A0E0A;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px}
+.vcode{font:400 .66rem/1.7 var(--mono);background:#1A0E0A;color:#F4E9E3;border-radius:14px;padding:12px;overflow-x:auto;white-space:pre}
+.vcode .k{color:#FF7AB2}.vcode .t{color:#DABAFF}.vcode .s{color:#FF8170}.vcode .n{color:#D9C97C}.vcode .c{color:#8F7D75}
+.home{position:absolute;bottom:0;left:0;right:0;height:34px;border:0;background:transparent;z-index:8;cursor:pointer;display:none}
+.home::after{content:"";position:absolute;left:50%;bottom:9px;width:120px;height:5px;border-radius:3px;background:#1A0E0A;transform:translateX(-50%)}
+.home.on{display:block}
+.vb .mini{font:500 .68rem var(--mono);color:#6B5A53;margin:12px 0 0}
+.ic img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.ic.has{background:none!important;overflow:hidden}
+.as{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.as .ic{width:78px;height:78px;border-radius:19px}
+.as h3{font:800 1.3rem/1.05 var(--disp);font-stretch:88%;margin:0}
+.as .subt{font-size:.74rem;color:#6B5A53;margin:2px 0 8px;line-height:1.3}
+.get{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:28px;padding:0 14px;border-radius:999px;background:#2F5BFF;color:#fff;font:700 .74rem var(--body);text-decoration:none;border:0}
+.get.off{background:#E9DFD9;color:#6B5A53}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #EADBD2;margin:0 -18px 12px;padding:8px 6px}
+.facts div{text-align:center;padding:0 4px;border-left:1px solid #EADBD2}
+.facts div:first-child{border-left:0}
+.facts small{display:block;font:600 .58rem var(--body);color:#9A8880;text-transform:uppercase;letter-spacing:.03em}
+.facts b{display:block;font:800 .9rem/1.3 var(--disp);font-stretch:90%}
+.facts span{display:block;font-size:.6rem;color:#6B5A53;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#EFE5DF;border-radius:10px;padding:2px;margin:0 0 12px;position:sticky;top:-58px;z-index:2}
+.tabs button{border:0;background:transparent;border-radius:8px;height:30px;font:600 .74rem var(--body);cursor:pointer;color:#1A0E0A}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pane[hidden]{display:none}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:9px;position:relative;padding-bottom:10px;font-size:.8rem;line-height:1.45}
+.tl li::before{content:"";position:absolute;left:6px;top:14px;bottom:0;width:2px;background:#EADBD2}
+.tl li:last-child::before{display:none}
+.tl li>i{width:14px;height:14px;border-radius:50%;margin-top:2px}
+.tl b{display:block;font:700 .66rem var(--mono)}
+.tl .feature>i{background:#E4482F}.tl .feature b{color:#C93A23}.tl .problem>i{background:#D12F1A}.tl .fix>i{background:#9B2393}.tl .result>i{background:#2F5BFF}
+.tl .problem b{color:#D12F1A}.tl .fix b{color:#9B2393}.tl .result b{color:#2F5BFF}
+.tech{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tech li{background:#fff;border-radius:12px;padding:9px 11px;box-shadow:0 1px 0 #EADBD2;font-size:.76rem;line-height:1.4}
+.tech b{display:block;font:700 .74rem var(--mono)}
+.tech span{color:#6B5A53}
+.learn{background:#1A0E0A;color:#FBEDE6;border-radius:14px;padding:11px 12px;font-size:.78rem;line-height:1.45;margin:4px 0 8px}
+.learn b{display:block;font:700 .66rem var(--mono);color:#FF8A6B;margin-bottom:2px}
+.scr p{max-width:none}.vb .sk{font:500 .64rem var(--mono);color:#9A8880;margin:6px 0 0}
+</style>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="scr" id="scr">
+          <div class="sb"><span id="clock">9:41</span><span aria-hidden="true">
+            <svg width="62" height="12" viewBox="0 0 62 12"><g fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 4.5a8 8 0 0 1 11 0l-1.4 1.4a6 6 0 0 0-8.2 0zM29.8 7.3a4 4 0 0 1 5.4 0L32.5 10z"/><rect x="42" y="1" width="17" height="10" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="44" y="3" width="12" height="6" rx="1.5"/><rect x="60" y="4" width="1.6" height="4" rx=".8" opacity=".5"/></g></svg></span></div>
+          <div class="di" id="di"><b id="diText">Eyüphan · open to work</b><i aria-hidden="true"></i></div>
+          <div class="widget" aria-hidden="true"><small data-i="wA">Istanbul</small><strong data-i="wB">5 apps on the App Store</strong><span data-i="wC">2.5+ years of Swift · 100K+ download app</span></div>
+          <div class="grid" id="grid" role="list" aria-label="Apps"></div>
+          <div class="dots" aria-hidden="true"><i></i><i></i></div>
+          <div class="dock" id="dock" role="list" aria-label="Dock"></div>
+          <div class="view" id="view" role="dialog" aria-modal="false" aria-label="App details"><div class="vb" id="vb"></div></div>
+          <button class="home" id="home" aria-label="Back to home screen"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.apps{background:var(--bg)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tile{text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:22px;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:start;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--sw)}
+.tile .ic{width:62px;height:62px;border-radius:16px;color:#fff}
+.tile h3{font:800 1.3rem/1.1 var(--disp);font-stretch:90%;margin:0 0 4px}
+.tile p{margin:0;color:var(--mute);font-size:.93rem;line-height:1.45}
+.tile small{display:inline-flex;align-items:center;gap:7px;font:500 .8rem var(--mono);margin-top:10px;color:var(--ink)}
+.tile small i{width:8px;height:8px;border-radius:50%}
+</style>
+<section class="band apps" id="apps" aria-labelledby="apps-h">
+  <div class="in">
+    <h2 id="apps-h" data-i="aH">Apps on the phone, and what each one taught me.</h2>
+    <p class="lead" data-i="aL">Each project is a real problem I ran into, how I fixed it and what changed. Pick one and it opens on the phone above.</p>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<style>
+.inst{background:var(--night);color:#FBEDE6;color-scheme:dark}
+.inst .lead{color:#B9A79F}
+.inst .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.seg button{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #4A3830;background:transparent;color:#FBEDE6;cursor:pointer;font:600 .86rem var(--mono)}
+.seg button[aria-pressed=true]{background:var(--sw);border-color:var(--sw);color:#1A0E0A}
+.readout{display:flex;gap:28px;flex-wrap:wrap}
+.readout div b{display:block;font:800 clamp(2.6rem,6vw,4.2rem)/1 var(--disp);font-stretch:80%;color:#FF8A6B}
+.readout div span{font-size:.9rem;color:#B9A79F}
+.win{background:#1D1411;border:1px solid #3A2A23;border-radius:20px;overflow:hidden}
+.wbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #3A2A23;font:500 .8rem var(--mono);color:#B9A79F}
+.wbar i{width:11px;height:11px;border-radius:50%;display:block}
+.wbar span{margin-left:10px}
+#mem{display:block;width:100%;height:300px}
+.cap{font:500 .78rem var(--mono);color:#8F7D75;padding:10px 16px 14px;margin:0}
+@media(max-width:860px){.inst .in{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+.arch .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.rings{position:relative;aspect-ratio:1;max-width:480px;width:100%;margin:0 auto}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--ink);display:flex;justify-content:center;font:700 .86rem var(--mono)}
+.ring>span{margin-top:3.5%;background:var(--bg);padding:0 8px;height:1.4em}
+.r1{inset:0;background:var(--card)}
+.r2{inset:13%;background:light-dark(#FFE6DC,#2A1913)}
+.r3{inset:26%;background:light-dark(#FFC9B5,#3A1F16)}
+.r4{inset:39%;background:var(--sw);color:#1A0E0A;align-items:center;flex-direction:column;text-align:center;font:800 1.05rem/1.1 var(--disp)}
+.r4 small{font:500 .7rem var(--mono);margin-top:4px}
+.r2>span,.r3>span{background:transparent}
+.plug{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);font:600 .78rem var(--mono);padding:8px 11px;border-radius:999px;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.9,.25,1.3),background .3s}
+.plug.swap{transform:translate(-50%,-50%) scale(1.15);background:var(--blue);color:#fff}
+.ok{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:600 .82rem var(--mono);background:#34C759;color:#062b10;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s;white-space:nowrap}
+.ok.on{opacity:1}
+.swaps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.swaps button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
+.swaps button:hover{background:var(--ink);color:var(--bg)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.rules li{border-top:2px solid var(--ink);padding-top:12px}
+.rules b{display:block;font:800 1.12rem var(--disp);font-stretch:92%}
+.rules span{color:var(--mute)}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.layers li{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:16px 20px;display:grid;gap:4px}
+.layers li+li::before{content:"↓";position:absolute;left:24px;top:-25px;font:700 1rem/24px var(--mono);color:var(--mute)}
+.layers b{font:800 1.12rem var(--disp);font-stretch:92%}
+.layers span{color:var(--mute);font-size:.95rem;line-height:1.45}
+.layers small{font:500 .8rem var(--mono)}
+.layers .core{background:var(--sw);color:#1A0E0A;border-color:#1A0E0A}
+.layers .core span{color:#3A1A10}
+.lcap{font:500 .82rem var(--mono);color:var(--mute);margin:14px 0 0}
+@media(max-width:860px){.arch .in{grid-template-columns:1fr}}
+</style>
+<section class="band arch" id="architecture" aria-labelledby="arch-h">
+  <div class="in">
+    <div>
+      <h2 id="arch-h" data-i="rH">How I structure an app.</h2>
+      <p class="lead" data-i="rL">Business rules sit in the core and know nothing about SwiftUI, UIKit or Firebase. That lets me change a screen, an API or an SDK without rewriting the app.</p>
+      <ul class="rules">
+        <li><b data-i="r1b">Dependencies point inward</b><span data-i="r1s">Protocols at the boundaries, wired up at a composition root. SDKs like Firebase and RevenueCat stay at the edge.</span></li>
+        <li><b data-i="r2b">Tests before features pile up</b><span data-i="r2s">View models and networking get unit tests early, and CI runs them on every push.</span></li>
+        <li><b data-i="r3b">Audit, agree, then build</b><span data-i="r3s">I review the code, settle on a plan and implement in small steps, AI coding tools included.</span></li>
+      </ul>
+    </div>
+    <div>
+      <ol class="layers">
+        <li><b>UI</b><span data-i="y1">SwiftUI and UIKit screens. They show state and pass taps on, nothing more.</span><small>SwiftUI · UIKit</small></li>
+        <li><b>Presentation</b><span data-i="y2">View models and presenters turn domain data into what the screen shows.</span><small>@Observable · MVVM · LoadResourcePresenter</small></li>
+        <li><b>Data</b><span data-i="y3">APIs, storage and SDKs, each behind a protocol so it can be replaced or faked in tests.</span><small>Alamofire · Firebase · Codable JSON · UserNotifications</small></li>
+        <li class="core"><b>Domain</b><span data-i="y4">Models and use cases in plain Swift. It imports no framework, so it stays put when the edges change.</span><small>TaskNotification · NotificationScheduling</small></li>
+      </ol>
+      <p class="lcap" data-i="yCap">Dependencies point down toward the domain; the domain depends on nothing.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.log{background:var(--sw);color:var(--on)}
+.log .lead{color:#3A1A10}
+.git{background:var(--night);color:#FBEDE6;border-radius:24px;padding:clamp(20px,3.4vw,40px);font:400 1rem/1.55 var(--body);border:2px solid var(--on)}
+.git ol{list-style:none;margin:0;padding:0}
+.git li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:16px;position:relative;padding-bottom:26px}
+.git li::before{content:"";position:absolute;left:10px;top:18px;bottom:0;width:2px;background:#4A3830}
+.git li:last-child::before{display:none}
+.git li>i{width:14px;height:14px;border-radius:50%;border:3px solid #FF8A6B;margin-top:4px;background:var(--night);position:relative;z-index:1;justify-self:center}
+.git li.head>i{background:#FF8A6B}
+.git b{display:block;font:800 1.15rem/1.25 var(--disp);font-stretch:92%;color:#FBEDE6;margin:2px 0 4px}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:0 0 32px}
+.lhead .lead{margin:0}
+.cvb{box-shadow:0 6px 0 #1A0E0A}
+.ghb{margin-top:20px;background:var(--night);color:#FBEDE6;border-radius:24px;border:2px solid var(--on);padding:clamp(20px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ghb h3{font:800 1.2rem var(--disp);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.ghn{font:900 clamp(2.8rem,6vw,4.2rem)/1 var(--disp);font-stretch:80%;color:#FF8A6B;display:block}
+.ghs{color:#B9A79F;font-size:.95rem;display:block;margin:4px 0 18px}
+.ghb .btn{border-color:#FBEDE6;color:#FBEDE6;min-height:44px;font-size:.92rem}
+.ghb .btn:hover{box-shadow:0 6px 0 var(--sw)}
+.ghsc{overflow-x:auto;padding-bottom:4px}
+.ghg{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(9px,1fr);gap:3px;min-width:560px}
+.ghg i{aspect-ratio:1;border-radius:2px;background:#2A1E19;display:block}
+.ghg .l1{background:#5C2A1C}.ghg .l2{background:#9A3A22}.ghg .l3{background:#D9482C}.ghg .l4{background:#FF8A6B}.ghg .pad{background:transparent}
+.ghm{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 .78rem var(--mono);color:#8F7D75;margin-top:10px}
+.ghk{display:inline-flex;gap:3px;align-items:center}.ghk i{width:10px;height:10px;border-radius:2px;display:block}
+.ghr{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.ghr a{display:block;padding:11px 13px;border-radius:12px;background:#1D1411;border:1px solid #3A2A23;text-decoration:none}
+.ghr a:hover{border-color:#FF8A6B}
+.ghr b{display:block;font:600 .86rem var(--mono);color:#FBEDE6;overflow-wrap:anywhere}
+.ghr span{font-size:.8rem;color:#B9A79F}
+@media(max-width:860px){.ghb{grid-template-columns:1fr}}
+.git p{margin:0;color:#B9A79F;font-size:.95rem;max-width:70ch}.git .wh{color:#FF8A6B;font:600 .82rem var(--mono)}
+.git li.head .wh{color:#1A0E0A;background:#86E1A0;border-radius:6px;padding:1px 8px}
+</style>
+<section class="band log" id="log" aria-labelledby="log-h">
+  <div class="in">
+    <h2 id="log-h" data-i="gH">How I got here.</h2>
+    <div class="lhead"><p class="lead" data-i="gL">From university to my own apps, newest first.</p>
+      <button class="btn dark cvb" type="button" data-cv><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span data-i="gCv">View my CV</span></button></div>
+    <div class="git"><ol id="gitlog"></ol></div>
+    <div class="ghb" id="github">
+      <div>
+        <h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span data-i="ghH">On GitHub</span></h3>
+        <span class="ghn" id="ghN"></span>
+        <span class="ghs" data-i="ghT">contributions in the last year</span>
+        <a class="btn" href="https://github.com/eyuphanakkaya" target="_blank" rel="noopener" data-i="ghBtn">Open my GitHub profile</a>
+      </div>
+      <div>
+        <div class="ghsc" id="ghSc"><div class="ghg" id="ghG" role="img" aria-label="GitHub contribution graph for the last year"></div></div>
+        <div class="ghm"><span id="ghUp"></span><span class="ghk" aria-hidden="true"><span data-i="ghLess">Less</span>&nbsp;<i style="background:#2A1E19"></i><i style="background:#5C2A1C"></i><i style="background:#9A3A22"></i><i style="background:#D9482C"></i><i style="background:#FF8A6B"></i>&nbsp;<span data-i="ghMore">More</span></span></div>
+        <ul class="ghr" id="ghR"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.term{background:var(--night);color:#FBEDE6;border-radius:22px;overflow:hidden;border:2px solid var(--ink)}
+.term .wbar{border-color:#3A2A23}
+.out{font:400 .9rem/1.7 var(--mono);padding:18px;min-height:220px;max-height:340px;overflow-y:auto}
+.out .p{color:#FF8A6B}.out .r{color:#86E1A0}.out a{color:#86A1FF}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+.cmds button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #4A3830;background:#1D1411;color:#FBEDE6;cursor:pointer;font:600 .85rem var(--mono)}
+.cmds button:hover{border-color:#FF8A6B}
+.links{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:2px solid var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.links small{font:500 .82rem var(--mono);color:inherit;opacity:.75;overflow-wrap:anywhere;text-align:right}
+footer{padding:28px max(5vw,16px);border-top:2px solid var(--ink);font:500 .85rem var(--mono);color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.ct .in{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contact" aria-labelledby="ct-h">
+  <div class="in">
+    <div>
+      <h2 id="ct-h" data-i="cH">Hiring an iOS developer?</h2>
+      <p class="lead" style="margin-bottom:0" data-i="cL">I'm open to roles in Istanbul, on-site or hybrid, or fully remote. Email works best.</p>
+      <ul class="links" id="links"></ul>
+    </div>
+    <div class="term">
+      <div class="wbar" aria-hidden="true"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>swift repl</span></div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="cmds" id="cmds">
+        <button data-c="whoami">eyuphan.whoami()</button>
+        <button data-c="stack">eyuphan.stack</button>
+        <button data-c="email">eyuphan.copyEmail()</button>
+        <button data-c="hire">eyuphan.hire()</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+dialog.cvm{border:0;padding:0;width:min(920px,100vw - 24px);max-height:calc(100dvh - 24px);border-radius:22px;background:#2A1E19;color:#FBEDE6;box-shadow:0 40px 80px -20px #000;overflow:hidden}
+dialog.cvm::backdrop{background:rgba(18,11,8,.8)}
+dialog.cvm[open]{display:flex;flex-direction:column}
+.cvbar{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 20px;background:#120B08;border-bottom:1px solid #3A2A23}
+.cvbar b{font:800 1.05rem var(--disp);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvbar a,.cvbar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font:700 .9rem var(--body);text-decoration:none;cursor:pointer;border:0}
+.cvbar a{background:var(--sw);color:#1A0E0A}
+.cvbar button{background:#2A1E19;color:#FBEDE6;padding:0 14px}
+.cvpages{overflow-y:auto;min-height:0;flex:1;padding:18px;display:grid;gap:18px;overscroll-behavior:contain}
+.cvpages img{width:100%;height:auto;aspect-ratio:1076/1521;display:block;border-radius:6px;box-shadow:0 10px 30px -12px #000;background:#fff}
+@media(max-width:520px){.cvbar a span{display:none}.cvpages{padding:10px;gap:10px}}
+</style>
+<dialog class="cvm" id="cvm" aria-labelledby="cvmT">
+  <div class="cvbar">
+    <b id="cvmT">Eyüphan Akkaya — CV</b>
+    <a href="Eyuphan_Akkaya_CV.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="mDl">Download PDF</span></a>
+    <button type="button" id="cvmX" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="cvpages">
+    <img src="cv/page-1.webp" alt="CV page 1" width="1076" height="1521" decoding="async">
+    <img src="cv/page-2.webp" alt="CV page 2" width="1076" height="1521" decoding="async">
+  </div>
+</dialog>
+<footer><span>© <span id="yr"></span> Eyüphan Akkaya</span><span data-i="fT">Hand-built, no template. Tap the phone ↑</span></footer>
+
+<script>
+{
+/* =========================================================
+   EDIT YOUR CONTENT HERE — replace null / TODO with real links
+   ========================================================= */
+const CONTACT = {
+  email: "akkayaeyupp@gmail.com",
+  linkedin: "https://www.linkedin.com/in/eyuphanakkaya/",
+  github: "https://github.com/eyuphanakkaya"
+};
+
+/* logo: icon file in icons/ — null shows a drawn icon */
+const PROJECTS = [
+  { id:"storyloop", name:"Story Loop", subtitle:"Learn a language through short stories", status:"On the App Store", dot:"#34C759",
+    logo:"icons/storyloop.png", appStore:"https://apps.apple.com/tr/app/story-loop/id6770570571?l=tr", github:null,
+    facts:[["Status","Live","Mar–Jun 2026"],["AI","Gemini","personal stories"],["Money","RevenueCat","subscriptions"]],
+    what:"An AI-powered language learning app: Gemini writes short stories at your level, and you read and listen to them to grow your vocabulary.",
+    stack:["SwiftUI","async/await","@Observable","Gemini API","Firebase Auth","Cloud Firestore","Cloud Functions","Text-to-Speech","RevenueCat","AVPlayer"],
+    c:["#FF9A62","#D9381E"], g:"book",
+    notes:[
+      ["problem","Audio stopped in the background and there were no lock screen controls."],
+      ["fix","Moved playback from AVAudioPlayer to AVPlayer and wired up Now Playing info and remote commands."],
+      ["result","Stories keep playing in the background, with controls on the lock screen and Dynamic Island."],
+      ["problem","Premium status didn't sync between a user's devices."],
+      ["fix","Traced it to duplicate PurchaseManager instances and moved to one injected instance."],
+      ["result","Purchases show up on every device signed in to the same account."],
+      ["problem","Several App Store rejections: subscription compliance, IAP sandbox failures and iPad support."],
+      ["result","Worked through each one until the app was approved."]
+    ],
+    tech:[
+      ["Gemini API","Generates personalized stories for each learner"],
+      ["Text-to-Speech","Turns every story into audio you can listen to"],
+      ["AVPlayer","Background audio, Now Playing info and remote commands"],
+      ["RevenueCat","Subscriptions and premium status across devices"],
+      ["Firebase","Authentication, Cloud Firestore and Storage"],
+      ["Cloud Functions","Localized push notifications sent in each user's own time zone"],
+      ["SwiftUI Layout","A custom FlowLayout whose height sizes correctly"],
+      ["@MainActor, @Observable","Keeping UI state updates on the main thread"]
+    ],
+    learned:"A bug that looks like a vendor problem is often an architecture problem. Two PurchaseManagers meant two sources of truth.",
+    code:`<span class="c">// Before: screens created their own manager</span>
+<span class="k">let</span> manager = <span class="t">PurchaseManager</span>()
+
+<span class="c">// After: one instance, injected from the root</span>
+<span class="k">@main</span> <span class="k">struct</span> <span class="t">StoryLoopApp</span>: <span class="t">App</span> {
+  <span class="k">let</span> purchases = <span class="t">PurchaseManager</span>()
+  <span class="k">var</span> body: <span class="k">some</span> <span class="t">Scene</span> {
+    <span class="t">WindowGroup</span> {
+      <span class="t">RootView</span>().environment(purchases)
+    }
+  }
+}`},
+  { id:"doable", name:"Doable", subtitle:"A calm to-do list with reminders", status:"On the App Store · next version in progress", dot:"#34C759",
+    logo:"icons/doable.png", appStore:"https://apps.apple.com/tr/app/doable/id6788352252?l=tr", github:null,
+    facts:[["Status","Live","July 2026"],["UI","UIKit","MVVM"],["Built with","Codex","+ Figma AI"]],
+    what:"A task manager in UIKit with MVVM and Clean Architecture, built quickly with AI tools and reviewed line by line.",
+    stack:["UIKit","MVVM","Clean Architecture","String Catalog","UserNotifications","OpenAI Codex","Figma AI"],
+    c:["#4C8DFF","#1D3FD1"], g:"check",
+    notes:[
+      ["fix","Used OpenAI Codex and Figma AI to move fast, then reviewed every change against Apple's guidelines, MVVM and SOLID."],
+      ["problem","Reminders needed scheduling without tying the domain to UserNotifications."],
+      ["fix","Added a TaskNotification domain model and a NotificationScheduling protocol, implemented at the edge."],
+      ["result","Reminder logic is unit-testable and the notification framework can be swapped out."],
+      ["fix","Next version: multi-language support with Apple's String Catalog, due dates and an AppRouting layer for navigation."]
+    ],
+    tech:[
+      ["UIKit + MVVM","View controllers stay thin, view models hold the logic"],
+      ["NotificationScheduling","Protocol in the core, UserNotifications behind it"],
+      ["String Catalog","Modular localization for every language"],
+      ["AppRouting","An AppDestination enum so screens don't push each other"],
+      ["Codex + Figma AI","Audit first, agree on a plan, then let the tools implement"]
+    ],
+    learned:"AI makes me faster, but the architecture is still my job. I read every line before it ships.",
+    code:`<span class="k">protocol</span> <span class="t">NotificationScheduling</span> {
+  <span class="k">func</span> schedule(<span class="k">_</span> n: <span class="t">TaskNotification</span>) <span class="k">async throws</span>
+  <span class="k">func</span> cancel(id: <span class="t">UUID</span>)
+}
+
+<span class="c">// Lives at the edge; the domain never imports it</span>
+<span class="k">final class</span> <span class="t">UserNotificationScheduler</span>: <span class="t">NotificationScheduling</span> { … }`},
+  { id:"mova", name:"Mova", subtitle:"Track the films and shows you watch", status:"On the App Store", dot:"#34C759",
+    logo:"icons/mova.png", appStore:"https://apps.apple.com/tr/app/mova-film-ve-dizi-takibi/id6803905002?l=tr", github:null,
+    facts:[["Status","Live","Aug 2026"],["Data","TMDB","API"],["Library","Local","no backend"]],
+    what:"A movie and TV discovery app on the TMDB API. Find something to watch, track your history and keep a personal library, in English or Turkish.",
+    stack:["SwiftUI","@Observable","TMDB API","async let","Codable + JSON","LazyVStack","Localization"],
+    c:["#2B2B2E","#0A0A0B"], g:"film",
+    notes:[
+      ["problem","The detail screen reached about 1 GB of memory when a film had thousands of cast members."],
+      ["fix","First capped the list with .prefix(25), which brought it to about 136 MB but hid most of the cast."],
+      ["fix","Then moved the cast list to LazyVStack and LazyHStack so rows are built only when they appear."],
+      ["result","The full cast shows again and the cap is gone."],
+      ["problem","The search screen's navigation title appeared with a delay after a push."],
+      ["fix","Switched the title display mode from .large to .inline."]
+    ],
+    tech:[
+      ["async let","Movie detail and cast load at the same time"],
+      ["LazyVStack / LazyHStack","Cast rows built only when they scroll into view"],
+      ["ImageURLProvider","Maps API image paths to URLs outside the view"],
+      ["@Observable","View models without Combine boilerplate"],
+      ["Codable + JSON files","A local library that needs no backend"],
+      ["DI + protocols","Presentation, networking and persistence kept apart"],
+      ["Localization","English and Turkish"]
+    ],
+    learned:"Measure before you guess. A quick cap hid the problem; the lazy stack actually fixed it.",
+    code:`<span class="k">async let</span> detail = service.movie(id)
+<span class="k">async let</span> cast   = service.cast(id)
+<span class="k">let</span> (movie, people) = <span class="k">try await</span> (detail, cast)
+
+<span class="t">ScrollView</span>(.horizontal) {
+  <span class="t">LazyHStack</span> {
+    <span class="t">ForEach</span>(people) { <span class="t">CastCell</span>(person: $0) }
+  }
+}`},
+  { id:"vaktine", name:"Vaktine", subtitle:"Prayer times, qibla and duas", status:"On the App Store", dot:"#34C759",
+    logo:"icons/vaktine.png", appStore:"https://apps.apple.com/tr/app/vaktine-namaz-vakitleri/id6824983037?l=tr", github:null,
+    facts:[["Status","Live","iOS 18+"],["Languages","3","TR · EN · AR"],["Offline","Yes","times on device"]],
+    what:"Daily prayer times with a countdown to the next one, reminders, nearby mosques, qibla direction, duas and a dhikr counter, in a calm, simple design.",
+    stack:["Notifications","Location","Offline storage","Localization"],
+    c:["#1F3A44","#0E1E24"], g:"check",
+    notes:[
+      ["feature","Prayer times at a glance, with the time left until the next one always on screen."],
+      ["feature","Reminders when each time begins; the latest update lets users choose how many minutes early."],
+      ["feature","Nearby mosques and the qibla direction from the user's location."],
+      ["feature","Works without internet, since times are stored on the device."],
+      ["feature","Turkish, English and Arabic, switchable inside the app regardless of the device language."]
+    ],
+    tech:[
+      ["Local notifications","Prayer-time alerts with a user-chosen lead time"],
+      ["Location","Nearby mosques and qibla direction"],
+      ["Offline first","Times saved on the device so the app keeps working"],
+      ["In-app language","Three languages, independent of system settings"]
+    ],
+    learned:"My newest app, built to stay useful with no connection at all."},
+  { id:"altinvio", name:"AltınVio", subtitle:"B2B precious-metal trading for jewellers", status:"On the App Store · co-founder", dot:"#34C759",
+    logo:"icons/altinvio.png", appStore:"https://apps.apple.com/tr/app/alt%C4%B1nvio/id6742789164?l=tr", github:null,
+    facts:[["Role","Co-founder","+ iOS dev"],["Since","Aug","2025"],["Users","B2B","jewellers"]],
+    what:"A B2B trading app where jewellers buy and sell precious metals directly through a dedicated marketplace. I co-founded it and built the iOS app.",
+    stack:["Swift","UIKit","MVVM","Socket.IO","Alamofire","FCM"],
+    c:["#2E2B28","#151311"], g:"chart",
+    notes:[
+      ["feature","Jewellers buy and sell precious metals directly, inside a private marketplace."],
+      ["feature","Real-time trading over Socket.IO, with REST APIs through Alamofire."],
+      ["feature","Firebase Cloud Messaging pushes trade notifications so jewellers can respond fast."],
+      ["feature","Access limited to approved users in the industry."]
+    ],
+    tech:[
+      ["UIKit + MVVM","The whole iOS app, structured for growth"],
+      ["Socket.IO","Real-time communication between buyers and sellers"],
+      ["Alamofire","RESTful API layer"],
+      ["Firebase Cloud Messaging","Instant trade notifications"]
+    ],
+    learned:"Co-founding taught me to think about the business, not just the code: trust and speed are what traders pay for."},
+  { id:"newsapp", name:"NewsApp", subtitle:"News, search and bookmarks, fully tested", status:"Practice project", dot:"#8E8E93",
+    logo:null, appStore:null, github:null,
+    facts:[["Tests","Full","HomeViewModel"],["CI","Actions","every push"],["Focus","Testing","networking"]],
+    what:"A news reader with search, pagination and bookmarks, built to practise testing and CI.",
+    stack:["XCTest","GitHub Actions","Networking layer"],
+    c:["#F3EDE8","#CFC3BB"], g:"news", dark:true,
+    notes:[
+      ["fix","Wrote a full test suite for HomeViewModel covering load, load more, search and bookmarks."],
+      ["fix","Pulled error handling together in RemoteFeedMapper."],
+      ["result","Every push runs the tests on GitHub Actions."]
+    ],
+    tech:[
+      ["XCTest","load(), loadMore(), search() and toggleBookmark() covered"],
+      ["RemoteFeedMapper","One place that turns responses and errors into models"],
+      ["GitHub Actions","Builds and tests on every push"]
+    ],
+    learned:"Tests are what let me change the networking layer without fear.",
+    code:`<span class="k">func</span> test_loadMore_appendsNextPage() <span class="k">async</span> {
+  <span class="k">let</span> (sut, client) = makeSUT()
+  <span class="k">await</span> sut.load()
+  client.complete(with: page(<span class="n">2</span>))
+  <span class="k">await</span> sut.loadMore()
+  <span class="t">XCTAssertEqual</span>(sut.articles.count, <span class="n">40</span>)
+}`},
+  { id:"essentialfeed", name:"EssentialFeed", subtitle:"A modular feed, built test-first", status:"iOS Lead Essentials project", dot:"#8E8E93",
+    logo:null, appStore:null, github:"https://github.com/eyuphanakkaya/EssentialFeed-Starter-Project",
+    facts:[["Method","TDD","test-first"],["Arch","Modular","Clean"],["Course","Essential","Developer"]],
+    what:"A modular feed app built test-first, following the Essential Developer curriculum.",
+    stack:["Clean Architecture","TDD","Modular design","Generic presenters"],
+    c:["#7A5CFF","#3B1FB8"], g:"layers",
+    notes:[
+      ["problem","Cross-module compilation broke on target membership as the project split into modules."],
+      ["fix","Untangled which files belong to which target."],
+      ["fix","Built generic presenters such as LoadResourcePresenter using protocols with associated types."],
+      ["result","Feature modules compile and are tested independently of each other."]
+    ],
+    tech:[
+      ["Generic presenters","One LoadResourcePresenter for any resource"],
+      ["associatedtype","Protocols that stay type-safe across modules"],
+      ["Modules","Feature, API, cache and UI as separate targets"]
+    ],
+    learned:"This is the codebase I point to when someone asks how I like to structure Swift.",
+    code:`<span class="k">protocol</span> <span class="t">ResourceView</span> {
+  <span class="k">associatedtype</span> <span class="t">ResourceViewModel</span>
+  <span class="k">func</span> display(<span class="k">_</span> vm: <span class="t">ResourceViewModel</span>)
+}
+
+<span class="k">final class</span> <span class="t">LoadResourcePresenter</span>&lt;<span class="t">Resource</span>, <span class="t">View</span>: <span class="t">ResourceView</span>&gt; { … }`}
+];
+
+
+const LOG = [
+  {w:"Now", m:"Open to iOS roles", d:"In Istanbul on-site or hybrid, or fully remote. Looking for a team that cares about clean, tested Swift.", head:true},
+  {w:"Mar – Aug 2026", m:"Shipped my own apps", d:"Story Loop, Doable, Mova and Vaktine: from an AI language tutor to a movie tracker and a prayer-times app, all live on the App Store."},
+  {w:"Dec 2025 – Aug 2026", m:"iOS Lead Essentials · Essential Developer", d:"TDD, Clean Architecture, XCTest and CI/CD, practised on EssentialFeed."},
+  {w:"Aug 2025", m:"Co-founded AltınVio", d:"A B2B jewellery trading app. I built the iOS app with UIKit, MVVM, Socket.IO and Firebase Cloud Messaging."},
+  {w:"Jun 2024 – Mar 2026", m:"iOS Developer · Kuka Apps", d:"UIKit features with MVVM and DI for Atasun Optik (100K+ downloads), OAuth and RevenueCat subscriptions, and CarbonID's global App Store release."},
+  {w:"Jan – Jun 2024", m:"iOS Developer · Wookweb", d:"Real-time customer–driver matching, live location and driver acceptance over Socket.IO, plus Alamofire and Firebase Auth."},
+  {w:"Sep 2023 – Jan 2024", m:"Intern iOS Developer · Neon Apps", d:"An AI content-generation app in UIKit (programmatic UI, MVC) on the OpenAI API, with OneSignal, AdMob, Hero and Lottie. Shipped to the App Store."},
+  {w:"May – Aug 2023", m:"Swift & Flo Technology iOS Bootcamp", d:"Flo Technology."},
+  {w:"2019 – 2023", m:"BSc Computer Technology and Information Systems", d:"Bartın University, GPA 3.37."}
+];
+
+
+/* =========================================================
+   CV PDF — paste public links to your PDF (e.g. Google Drive,
+   "anyone with the link can view"). null hides the button.
+   ========================================================= */
+const CV_PDF = { en: null, tr: null };   // TODO
+
+/* ---------- Turkish text for each project ---------- */
+const TRP = {
+  storyloop:{ subtitle:"Kısa hikâyelerle dil öğren", status:"App Store'da",
+    facts:[["Durum","Yayında","Mar–Haz 2026"],["YZ","Gemini","kişisel hikâyeler"],["Gelir","RevenueCat","abonelikler"]],
+    what:"Yapay zekâ destekli bir dil öğrenme uygulaması: Gemini seviyene uygun kısa hikâyeler yazıyor, sen de okuyup dinleyerek kelime dağarcığını geliştiriyorsun.",
+    notes:[
+      ["problem","Uygulama arka plana geçince ses duruyordu ve kilit ekranında kontrol yoktu."],
+      ["fix","Oynatmayı AVAudioPlayer'dan AVPlayer'a taşıdım; Now Playing bilgisini ve uzaktan kumanda komutlarını bağladım."],
+      ["result","Hikâyeler arka planda çalmaya devam ediyor; kilit ekranında ve Dynamic Island'da kontroller var."],
+      ["problem","Premium durumu kullanıcının cihazları arasında senkronize olmuyordu."],
+      ["fix","Sorunu birden fazla PurchaseManager örneğine kadar izledim ve tek, enjekte edilen bir örneğe geçtim."],
+      ["result","Satın almalar aynı hesapla giriş yapılan her cihazda görünüyor."],
+      ["problem","Birkaç App Store reddi: abonelik uyumluluğu, IAP sandbox hataları ve iPad desteği."],
+      ["result","Her birini tek tek çözüp uygulamayı onaylattım."]],
+    tech:[
+      ["Gemini API","Her öğrenciye özel hikâyeler üretiyor"],
+      ["Text-to-Speech","Her hikâyeyi dinlenebilir sese çeviriyor"],
+      ["AVPlayer","Arka planda ses, Now Playing bilgisi ve uzaktan komutlar"],
+      ["RevenueCat","Abonelikler ve cihazlar arası premium durumu"],
+      ["Firebase","Authentication, Cloud Firestore ve Storage"],
+      ["Cloud Functions","Her kullanıcının kendi saat diliminde, kendi dilinde push bildirimleri"],
+      ["SwiftUI Layout","Yüksekliği doğru hesaplanan özel bir FlowLayout"],
+      ["@MainActor, @Observable","UI durum güncellemelerini ana thread'de tutmak"]],
+    learned:"SDK sorunu gibi görünen bir hata çoğu zaman mimari sorunudur. İki PurchaseManager, iki ayrı doğruluk kaynağı demekti."},
+  doable:{ subtitle:"Hatırlatmalı, sade bir yapılacaklar listesi", status:"App Store'da · yeni sürüm yolda",
+    facts:[["Durum","Yayında","Temmuz 2026"],["UI","UIKit","MVVM"],["Araçlar","Codex","+ Figma AI"]],
+    what:"UIKit, MVVM ve Clean Architecture ile yazılmış bir görev yöneticisi; yapay zekâ araçlarıyla hızlıca geliştirildi ve satır satır gözden geçirildi.",
+    notes:[
+      ["fix","Hız için OpenAI Codex ve Figma AI kullandım; her değişikliği Apple'ın yönergelerine, MVVM'e ve SOLID'e göre inceledim."],
+      ["problem","Hatırlatıcılar, domain katmanını UserNotifications'a bağlamadan planlanmalıydı."],
+      ["fix","Bir TaskNotification domain modeli ve kenarda uygulanan bir NotificationScheduling protokolü ekledim."],
+      ["result","Hatırlatıcı mantığı unit test edilebiliyor ve bildirim altyapısı değiştirilebiliyor."],
+      ["fix","Yeni sürüm: Apple'ın String Catalog'u ile çoklu dil, bitiş tarihleri ve navigasyon için bir AppRouting katmanı."]],
+    tech:[
+      ["UIKit + MVVM","View controller'lar ince, mantık view model'de"],
+      ["NotificationScheduling","Protokol çekirdekte, UserNotifications arkasında"],
+      ["String Catalog","Her dil için modüler yerelleştirme"],
+      ["AppRouting","Ekranlar birbirini push etmesin diye bir AppDestination enum'u"],
+      ["Codex + Figma AI","Önce incele, plan üzerinde anlaş, sonra araçlar uygulasın"]],
+    learned:"Yapay zekâ beni hızlandırıyor ama mimari hâlâ benim işim. Yayına çıkmadan önce her satırı okurum."},
+  mova:{ subtitle:"İzlediğin film ve dizileri takip et", status:"App Store'da",
+    facts:[["Durum","Yayında","Ağustos 2026"],["Veri","TMDB","API"],["Kütüphane","Yerel","backend yok"]],
+    what:"TMDB API üzerine kurulu bir film ve dizi keşif uygulaması. İzleyecek bir şey bul, geçmişini takip et ve kişisel kütüphaneni Türkçe ya da İngilizce yönet.",
+    notes:[
+      ["problem","Binlerce oyuncusu olan bir filmde detay ekranı yaklaşık 1 GB belleğe çıkıyordu."],
+      ["fix","Önce listeyi .prefix(25) ile sınırladım; bellek ~136 MB'a indi ama oyuncuların çoğu gizlendi."],
+      ["fix","Sonra oyuncu listesini LazyVStack ve LazyHStack'e taşıdım; satırlar yalnızca göründüklerinde oluşuyor."],
+      ["result","Tüm kadro yeniden görünüyor ve sınıra gerek kalmadı."],
+      ["problem","Arama ekranında push sonrası navigasyon başlığı gecikmeyle beliriyordu."],
+      ["fix","Başlık görünümünü .large'dan .inline'a çevirdim."]],
+    tech:[
+      ["async let","Film detayı ve oyuncular aynı anda yükleniyor"],
+      ["LazyVStack / LazyHStack","Oyuncu satırları yalnızca ekrana girince oluşuyor"],
+      ["ImageURLProvider","API görsel yollarını view dışında URL'ye çeviriyor"],
+      ["@Observable","Combine kalıbı olmadan view model'ler"],
+      ["Codable + JSON dosyaları","Backend gerektirmeyen yerel bir kütüphane"],
+      ["DI + protokoller","Sunum, ağ ve kalıcılık birbirinden ayrı"],
+      ["Yerelleştirme","İngilizce ve Türkçe"]],
+    learned:"Tahmin etmeden önce ölç. Hızlı bir sınır sorunu gizledi; asıl çözen lazy stack oldu."},
+  vaktine:{ subtitle:"Namaz vakitleri, kıble ve dualar", status:"App Store'da",
+    facts:[["Durum","Yayında","iOS 18+"],["Diller","3","TR · EN · AR"],["Çevrimdışı","Evet","vakitler cihazda"]],
+    what:"Bir sonraki vakte geri sayımla günlük namaz vakitleri, hatırlatmalar, yakındaki camiler, kıble yönü, dualar ve zikirmatik; sade ve sakin bir tasarımda.",
+    notes:[
+      ["feature","Namaz vakitleri tek bakışta; bir sonraki vakte kalan süre hep ekranda."],
+      ["feature","Vakit girdiğinde hatırlatma; son güncellemeyle kaç dakika önce hatırlatılacağı seçilebiliyor."],
+      ["feature","Konuma göre yakındaki camiler ve kıble yönü."],
+      ["feature","Vakitler cihazda saklandığı için internetsiz de çalışıyor."],
+      ["feature","Türkçe, İngilizce ve Arapça; cihaz dilinden bağımsız olarak uygulama içinden seçilebiliyor."]],
+    tech:[
+      ["Yerel bildirimler","Kullanıcının seçtiği sürede vakit hatırlatmaları"],
+      ["Konum","Yakındaki camiler ve kıble yönü"],
+      ["Önce çevrimdışı","Vakitler cihaza kaydediliyor, uygulama hep çalışıyor"],
+      ["Uygulama içi dil","Sistem ayarından bağımsız üç dil"]],
+    learned:"En yeni uygulamam; hiç bağlantı olmadan da işe yarasın diye yapıldı."},
+  altinvio:{ subtitle:"Kuyumcular için B2B kıymetli maden ticareti", status:"App Store'da · kurucu ortak",
+    facts:[["Rol","Kurucu ortak","+ iOS geliştirici"],["Başlangıç","Ağu","2025"],["Kullanıcı","B2B","kuyumcular"]],
+    what:"Kuyumcuların kıymetli madenleri özel bir pazar yerinde doğrudan alıp sattığı B2B bir ticaret uygulaması. Kurucu ortağıyım ve iOS uygulamasını ben geliştirdim.",
+    notes:[
+      ["feature","Kuyumcular kıymetli madenleri özel bir pazar yerinde doğrudan alıp satıyor."],
+      ["feature","Socket.IO ile gerçek zamanlı ticaret, Alamofire ile REST API'ler."],
+      ["feature","Firebase Cloud Messaging ile anlık işlem bildirimleri; kuyumcular fırsatlara hızlı dönüyor."],
+      ["feature","Erişim yalnızca sektördeki onaylı kullanıcılara açık."]],
+    tech:[
+      ["UIKit + MVVM","Büyümeye uygun yapılandırılmış iOS uygulaması"],
+      ["Socket.IO","Alıcı ve satıcı arasında gerçek zamanlı iletişim"],
+      ["Alamofire","RESTful API katmanı"],
+      ["Firebase Cloud Messaging","Anlık işlem bildirimleri"]],
+    learned:"Kurucu ortaklık bana sadece kodu değil işi de düşünmeyi öğretti: tüccarların ödediği şey güven ve hız."},
+  newsapp:{ subtitle:"Haberler, arama ve yer imleri, tamamen test edilmiş", status:"Pratik projesi",
+    facts:[["Testler","Tam","HomeViewModel"],["CI","Actions","her push"],["Odak","Test","ağ katmanı"]],
+    what:"Arama, sayfalama ve yer imleri olan bir haber okuyucu; test ve CI pratiği için yapıldı.",
+    notes:[
+      ["fix","HomeViewModel için load, load more, arama ve yer imlerini kapsayan tam bir test paketi yazdım."],
+      ["fix","Hata yönetimini RemoteFeedMapper'da topladım."],
+      ["result","Her push'ta testler GitHub Actions'ta çalışıyor."]],
+    tech:[
+      ["XCTest","load(), loadMore(), search() ve toggleBookmark() kapsandı"],
+      ["RemoteFeedMapper","Yanıtları ve hataları modele çeviren tek yer"],
+      ["GitHub Actions","Her push'ta build ve test"]],
+    learned:"Ağ katmanını korkmadan değiştirebilmemi sağlayan şey testler."},
+  essentialfeed:{ subtitle:"Test önce yazılmış, modüler bir feed", status:"iOS Lead Essentials projesi",
+    facts:[["Yöntem","TDD","test önce"],["Mimari","Modüler","Clean"],["Eğitim","Essential","Developer"]],
+    what:"Essential Developer müfredatını takip eden, test önce yazılmış modüler bir feed uygulaması.",
+    notes:[
+      ["problem","Proje modüllere bölündükçe modüller arası derleme, target üyelikleri yüzünden bozuldu."],
+      ["fix","Hangi dosyanın hangi target'a ait olduğunu tek tek çözdüm."],
+      ["fix","associatedtype'lı protokollerle LoadResourcePresenter gibi generic presenter'lar yazdım."],
+      ["result","Özellik modülleri birbirinden bağımsız derleniyor ve test ediliyor."]],
+    tech:[
+      ["Generic presenter'lar","Her kaynak için tek bir LoadResourcePresenter"],
+      ["associatedtype","Modüller arasında tip güvenli kalan protokoller"],
+      ["Modüller","Feature, API, cache ve UI ayrı target'lar"]],
+    learned:"Swift'i nasıl yapılandırmayı sevdiğimi soran olursa gösterdiğim kod tabanı bu."}
+};
+PROJECTS.forEach(p => { p.tr = TRP[p.id]; });
+
+const LOG_TR = [
+  {w:"Şimdi", m:"iOS rollerine açığım", d:"İstanbul'da ofisten ya da hibrit, veya tamamen uzaktan. Temiz ve test edilmiş Swift'i önemseyen bir ekip arıyorum."},
+  {w:"Mar – Ağu 2026", m:"Kendi uygulamalarımı yayınladım", d:"Story Loop, Doable, Mova ve Vaktine: yapay zekâlı dil öğretmeninden film takibine ve namaz vakitlerine, hepsi App Store'da."},
+  {w:"Ara 2025 – Ağu 2026", m:"iOS Lead Essentials · Essential Developer", d:"TDD, Clean Architecture, XCTest ve CI/CD; EssentialFeed üzerinde pratik."},
+  {w:"Ağu 2025", m:"AltınVio'nun kurucu ortağı oldum", d:"B2B bir kuyumculuk ticaret uygulaması. iOS uygulamasını UIKit, MVVM, Socket.IO ve Firebase Cloud Messaging ile geliştirdim."},
+  {w:"Haz 2024 – Mar 2026", m:"iOS Geliştirici · Kuka Apps", d:"Atasun Optik (100 bin+ indirme) için MVVM ve DI ile UIKit özellikleri, OAuth ve RevenueCat abonelikleri, CarbonID'nin global App Store yayını."},
+  {w:"Oca – Haz 2024", m:"iOS Geliştirici · Wookweb", d:"Socket.IO ile gerçek zamanlı müşteri–sürücü eşleştirme, canlı konum ve sürücü kabulü; Alamofire ve Firebase Auth."},
+  {w:"Eyl 2023 – Oca 2024", m:"Stajyer iOS Geliştirici · Neon Apps", d:"OpenAI API ile içerik üreten, UIKit (programmatic UI, MVC) ile yazılmış bir yapay zekâ uygulaması; OneSignal, AdMob, Hero ve Lottie entegrasyonları. App Store'da yayınlandı."},
+  {w:"May – Ağu 2023", m:"Swift & Flo Technology iOS Bootcamp", d:"Flo Technology."},
+  {w:"2019 – 2023", m:"Bilgisayar Teknolojisi ve Bilişim Sistemleri lisansı", d:"Bartın Üniversitesi, GNO 3,37."}
+];
+
+const UI = {
+  en:{ open:"Open", story:"Story", tech:"Tech", code:"Code", problem:"Problem", fix:"Fix", result:"Result", feature:"Feature",
+    get:"GET", codeBtn:"CODE", live:"LIVE", soon:"SOON", appStore:"App Store", ghCode:"Code on GitHub", home:"Tap the bar at the bottom to go home",
+    sketch:"Simplified sketch of the approach", learned:"What I took away", details:"details", idle:"Eyüphan · open to work",
+    about:"About", contact:"Contact", aboutH:"About me", place:"Istanbul, Türkiye", cert:"See certificate",
+    kuka:"UIKit features for Atasun Optik (100K+ downloads) and the global App Store release of CarbonID.",
+    wook:"Real-time driver matching and live location with Socket.IO.",
+    uni:"Computer Technology and Information Systems, GPA 3.37", ile:"TDD, Clean Architecture, XCTest and CI/CD with Essential Developer",
+    replies:"Usually replies within a day", lookingFor:"I'm looking for an iOS developer role. Reach me here:", email:"Email", write:"Write an email",
+    ghLine:"EssentialFeed is the best example of how I structure code: modules, generic presenters and tests.", ghOpen:"Open my GitHub",
+    mV:["~1 GB","Peak memory, every cast row built up front"], mP:["~136 MB","Peak memory, cast capped at 25 rows — fast, but the list was cut short"],
+    mL:["No cap","Rows built only when they scroll into view, so the full cast fits and .prefix(25) could go"], axis:"opening the detail screen →",
+    ok:"Domain: 0 changes ✓", okTest:"Tests pass, domain untouched ✓",
+    ready:"// ready. tap a command below", whoami:"iOS developer in Istanbul. 2.5+ years professional, features in an app with 100K+ downloads, 5 apps on the App Store under my own developer account.",
+    copied:"// copied", hire:"✓ Great choice. Email {e} or message me on {l}.",
+    pdfNone:"PDF available on request — email me.", pdfNote:"Updated December 2026" },
+  tr:{ open:"Aç", story:"Hikâye", tech:"Teknoloji", code:"Kod", problem:"Sorun", fix:"Çözüm", result:"Sonuç", feature:"Özellik",
+    get:"AL", codeBtn:"KOD", live:"YAYINDA", soon:"YAKINDA", appStore:"App Store", ghCode:"GitHub'da kod", home:"Ana ekrana dönmek için alttaki çubuğa dokun",
+    sketch:"Yaklaşımın sadeleştirilmiş taslağı", learned:"Çıkardığım ders", details:"detayları", idle:"Eyüphan · işe açık",
+    about:"Hakkımda", contact:"İletişim", aboutH:"Hakkımda", place:"İstanbul, Türkiye", cert:"Sertifikayı gör",
+    kuka:"Atasun Optik (100 bin+ indirme) için UIKit özellikleri ve CarbonID'nin global App Store yayını.",
+    wook:"Socket.IO ile gerçek zamanlı sürücü eşleştirme ve canlı konum.",
+    uni:"Bilgisayar Teknolojisi ve Bilişim Sistemleri, GNO 3,37", ile:"Essential Developer ile TDD, Clean Architecture, XCTest ve CI/CD",
+    replies:"Genelde bir gün içinde dönerim", lookingFor:"iOS geliştirici rolü arıyorum. Bana buradan ulaşabilirsiniz:", email:"E-posta", write:"E-posta yaz",
+    ghLine:"Kodu nasıl yapılandırdığımın en iyi örneği EssentialFeed: modüller, generic presenter'lar ve testler.", ghOpen:"GitHub'ımı aç",
+    mV:["~1 GB","Tepe bellek; tüm oyuncu satırları baştan oluşturuluyor"], mP:["~136 MB","Tepe bellek; kadro 25 satırla sınırlı — hızlı ama liste yarım kaldı"],
+    mL:["Sınır yok","Satırlar yalnızca ekrana girince oluşuyor; tüm kadro sığıyor ve .prefix(25) kalkabildi"], axis:"detay ekranı açılıyor →",
+    ok:"Domain: 0 değişiklik ✓", okTest:"Testler geçti, domain'e dokunulmadı ✓",
+    ready:"// hazır. aşağıdan bir komuta dokun", whoami:"İstanbul'da iOS geliştirici. 2,5+ yıl profesyonel deneyim, 100 bin+ indirmeli bir uygulamada özellikler, kendi geliştirici hesabımda App Store'da 5 uygulama.",
+    copied:"// kopyalandı", hire:"✓ Harika seçim. {e} adresine yazın ya da {l} üzerinden mesaj atın.",
+    pdfNone:"PDF'i e-postayla isteyebilirsiniz.", pdfNote:"Aralık 2026'da güncellendi" }
+};
+
+/* ---------- CV content (mirrors the PDF) ---------- */
+const CVDATA = {
+  en:{ title:"iOS Developer | Swift, UIKit & SwiftUI | Consumer apps (100K+ users)",
+    h:{about:"About", exp:"Experience", proj:"Projects", edu:"Education", skills:"Technical skills", cert:"Certifications"},
+    about:"iOS developer with 2.5+ years of professional experience building production apps with Swift, UIKit and SwiftUI. I design and ship scalable solutions with MVVM and Clean Architecture, and I've contributed to consumer apps with 100K+ downloads across the full App Store release cycle.",
+    jobs:[
+      ["Kuka Apps · iOS Developer","Jun 2024 – Mar 2026",[
+        "Built new UIKit features for the Atasun Optik app (100K+ downloads) with MVVM.",
+        "Created reusable components with Dependency Injection and Protocol-Oriented Programming to remove duplication.",
+        "Implemented REST APIs, OAuth authentication and a RevenueCat subscription infrastructure.",
+        "Delivered CarbonID's global App Store release through TestFlight, App Store Connect and App Review.",
+        "Improved performance, integrated analytics SDKs and fixed API integration issues."]],
+      ["Wookweb · iOS Developer","Jan 2024 – Jun 2024",[
+        "Built real-time customer–driver matching, live location tracking and driver acceptance with Socket.IO.",
+        "Built and refactored UIKit interfaces across several apps using MVC and MVVM.",
+        "Integrated REST APIs with Alamofire and Firebase Authentication.",
+        "Managed App Store releases and updates."]]],
+    proj:[
+      ["Mova","Aug 2026","SwiftUI movie and TV discovery on the TMDB API, with MVVM, DI, async let, a Codable/JSON local library and EN/TR localization."],
+      ["Doable","Jul 2026","AI-assisted task manager built with OpenAI Codex and Figma AI, with every change reviewed against Apple guidelines, MVVM and SOLID."],
+      ["Story Loop","Mar – Jun 2026","AI language learning app with SwiftUI, the Gemini API, Firebase Auth, Cloud Firestore and Text-to-Speech."]],
+    edu:[["Bartın University","2019 – 2023","Computer Technology and Information Systems · GPA 3.37"],
+         ["iOS Lead Essentials Bootcamp","Dec 2025 – Aug 2026","TDD, Clean Architecture, XCTest, CI/CD and production-level iOS practices"]],
+    skills:[["Languages","Swift, SwiftUI, UIKit, Swift Concurrency (async/await)"],["Architecture","MVVM, MVC, Clean Architecture, SOLID, Dependency Injection"],["Networking & data","URLSession, Alamofire, Moya, REST, Firebase, Socket.IO, Core Data"],["Testing","XCTest, unit testing, UI testing"],["CI/CD & tools","Git, GitHub, Bitbucket, Jira, TestFlight, App Store Connect"],["SDKs","RevenueCat, AdMob, Adjust, Insider"],["English","C1"]],
+    cert:[["Swift & Flo Technology iOS Bootcamp","May – Aug 2023"]] },
+  tr:{ title:"iOS Geliştirici | Swift, UIKit & SwiftUI | Tüketici uygulamaları (100K+ kullanıcı)",
+    h:{about:"Hakkımda", exp:"Deneyim", proj:"Projeler", edu:"Eğitim", skills:"Teknik beceriler", cert:"Sertifikalar"},
+    about:"Swift, UIKit ve SwiftUI ile canlı uygulamalar geliştirmede 2,5+ yıllık profesyonel deneyime sahip bir iOS geliştiriciyim. MVVM ve Clean Architecture ile ölçeklenebilir çözümler tasarlayıp yayına alıyorum; 100 bin+ indirmeli tüketici uygulamalarına, App Store yayın sürecinin tamamında katkı verdim.",
+    jobs:[
+      ["Kuka Apps · iOS Geliştirici","Haz 2024 – Mar 2026",[
+        "Atasun Optik uygulaması (100 bin+ indirme) için MVVM ile yeni UIKit özellikleri geliştirdim.",
+        "Tekrarı kaldırmak için Dependency Injection ve Protocol-Oriented Programming ile yeniden kullanılabilir bileşenler yazdım.",
+        "REST API entegrasyonları, OAuth kimlik doğrulama ve RevenueCat abonelik altyapısını kurdum.",
+        "CarbonID'nin global App Store yayınını TestFlight, App Store Connect ve App Review süreçleriyle tamamladım.",
+        "Performansı iyileştirdim, analitik SDK'ları entegre ettim ve API entegrasyon sorunlarını çözdüm."]],
+      ["Wookweb · iOS Geliştirici","Oca 2024 – Haz 2024",[
+        "Socket.IO ile gerçek zamanlı müşteri–sürücü eşleştirme, canlı konum takibi ve sürücü kabulü geliştirdim.",
+        "Birden fazla uygulamada MVC ve MVVM ile UIKit arayüzleri geliştirip yeniden düzenledim.",
+        "Alamofire ve Firebase Authentication ile REST API entegrasyonları yaptım.",
+        "App Store yayınlarını ve güncellemelerini yönettim."]]],
+    proj:[
+      ["Mova","Ağu 2026","TMDB API üzerinde SwiftUI film ve dizi keşfi; MVVM, DI, async let, Codable/JSON yerel kütüphane ve TR/EN dil desteği."],
+      ["Doable","Tem 2026","OpenAI Codex ve Figma AI ile geliştirilen görev yöneticisi; her değişiklik Apple yönergeleri, MVVM ve SOLID'e göre incelendi."],
+      ["Story Loop","Mar – Haz 2026","SwiftUI, Gemini API, Firebase Auth, Cloud Firestore ve Text-to-Speech ile yapay zekâ destekli dil öğrenme uygulaması."]],
+    edu:[["Bartın Üniversitesi","2019 – 2023","Bilgisayar Teknolojisi ve Bilişim Sistemleri · GNO 3,37"],
+         ["iOS Lead Essentials Bootcamp","Ara 2025 – Ağu 2026","TDD, Clean Architecture, XCTest, CI/CD ve canlı ortam seviyesinde iOS pratikleri"]],
+    skills:[["Diller","Swift, SwiftUI, UIKit, Swift Concurrency (async/await)"],["Mimari","MVVM, MVC, Clean Architecture, SOLID, Dependency Injection"],["Ağ ve veri","URLSession, Alamofire, Moya, REST, Firebase, Socket.IO, Core Data"],["Test","XCTest, unit test, UI test"],["CI/CD ve araçlar","Git, GitHub, Bitbucket, Jira, TestFlight, App Store Connect"],["SDK'lar","RevenueCat, AdMob, Adjust, Insider"],["İngilizce","C1"]],
+    cert:[["Swift & Flo Technology iOS Bootcamp","May – Ağu 2023"]] }
+};
+
+let lang = "en";
+try { lang = localStorage.getItem("ea-lang") || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
+if (/^\/tr(\/|$)/.test(location.pathname)) lang = "tr"; else if (/^\/en(\/|$)/.test(location.pathname)) lang = "en";
+const tx = k => (UI[lang] && UI[lang][k] !== undefined) ? UI[lang][k] : UI.en[k];
+const P = (p, k) => (lang === "tr" && p.tr && p.tr[k] !== undefined) ? p.tr[k] : p[k];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const G = {
+  book:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" fill="currentColor"/>',
+  check:'<path d="M4.5 12.5l4.5 4.5L19.5 6.5" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  film:'<rect x="3" y="5" width="18" height="14" rx="3" fill="#FF5A3C"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/>',
+  news:'<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#1A0E0A" stroke-width="2.2"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="#E4482F" stroke-width="2.2" stroke-linecap="round"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z" fill="currentColor"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+  person:'<circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z" fill="currentColor"/>',
+  mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="currentColor"/><path d="M4 7l8 6 8-6" stroke="#2F5BFF" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+  code:'<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  chart:'<path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 15l4-4 4 3 7-8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const icon = (c, g, dark, logo) => logo
+  ? `<span class="ic has" aria-hidden="true"><img src="${esc(logo)}" alt=""></span>`
+  : `<span class="ic" style="background:linear-gradient(150deg,${c[0]},${c[1]});color:${dark?"#1A0E0A":"#fff"}" aria-hidden="true"><svg viewBox="0 0 24 24">${G[g]}</svg></span>`;
+
+/* ---------- extra system "apps" ---------- */
+const SYS = {
+  about:{ name:"About", tk:"about", c:["#FFD9C7","#F05138"], g:"person", dark:true },
+  mail:{ name:"Contact", tk:"contact", c:["#6E93FF","#2F5BFF"], g:"mail" },
+  github:{ name:"GitHub", c:["#3A302C","#100C0A"], g:"code" },
+  inst:{ name:"Instruments", c:["#5CD38A","#1E9B52"], g:"chart" }
+};
+const sysName = k => SYS[k].tk ? tx(SYS[k].tk) : SYS[k].name;
+
+/* ---------- home screen ---------- */
+function renderApps(){
+$("grid").innerHTML = PROJECTS.map(p =>
+  `<div role="listitem"><button class="app" data-open="${p.id}" aria-label="${tx("open")} ${esc(p.name)}">${icon(p.c,p.g,p.dark,p.logo)}<span>${esc(p.name)}</span></button></div>`).join("")
+  + `<div role="listitem"><button class="app" data-open="about" aria-label="${tx("open")} ${sysName("about")}">${icon(SYS.about.c,SYS.about.g,true)}<span>${sysName("about")}</span></button></div>`;
+$("dock").style.gridTemplateColumns = "repeat(3,minmax(0,1fr))";
+$("dock").innerHTML = ["mail","github"].map(k =>
+  `<div role="listitem"><button class="app" data-open="${k}" aria-label="${tx("open")} ${sysName(k)}">${icon(SYS[k].c,SYS[k].g)}<span>${sysName(k)}</span></button></div>`).join("")
+  + `<div role="listitem"><button class="app" data-open="storyloop" aria-label="${tx("open")} Story Loop">${icon(PROJECTS[0].c,PROJECTS[0].g,false,PROJECTS[0].logo)}<span>Story Loop</span></button></div>`;
+
+$("shelf").innerHTML = PROJECTS.map(p => `
+  <button class="tile" data-open="${p.id}">
+    ${icon(p.c,p.g,p.dark,p.logo)}
+    <span><h3>${esc(p.name)}</h3><p>${esc(P(p,"what"))}</p><small><i style="background:${p.dot}"></i>${esc(P(p,"status"))}</small></span>
+  </button>`).join("");
+}
+
+function viewHTML(id){
+  const p = PROJECTS.find(x => x.id === id);
+  if (p) return `
+    <div class="as">${icon(p.c,p.g,p.dark,p.logo)}<div><h3>${esc(p.name)}</h3><p class="subt">${esc(P(p,"subtitle"))}</p>
+      ${p.appStore?`<a class="get" href="${esc(p.appStore)}" target="_blank" rel="noopener">${tx("get")}</a>`:p.github?`<a class="get" href="${esc(p.github)}" target="_blank" rel="noopener">${tx("codeBtn")}</a>`:`<span class="get off">${p.dot==="#34C759"?tx("live"):tx("soon")}</span>`}</div></div>
+    <div class="facts">${P(p,"facts").map(([k,v,n])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b><span>${esc(n)}</span></div>`).join("")}</div>
+    <div class="tabs" role="tablist" aria-label="${esc(p.name)} ${tx("details")}">
+      <button role="tab" aria-selected="true" data-tab="story">${tx("story")}</button>
+      <button role="tab" aria-selected="false" data-tab="tech">${tx("tech")}</button>
+      ${p.code?`<button role="tab" aria-selected="false" data-tab="code">${tx("code")}</button>`:""}
+    </div>
+    <div class="pane" data-pane="story">
+      <p class="what">${esc(P(p,"what"))}</p>
+      <ol class="tl">${P(p,"notes").map(([k,v])=>`<li class="${k}"><i aria-hidden="true"></i><div><b>${tx(k)}</b>${esc(v)}</div></li>`).join("")}</ol>
+      <div class="learn"><b>${tx("learned")}</b>${esc(P(p,"learned"))}</div>
+    </div>
+    <div class="pane" data-pane="tech" hidden>
+      <ul class="chips">${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <ul class="tech">${P(p,"tech").map(([k,v])=>`<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("")}</ul>
+    </div>
+    ${p.code?`<div class="pane" data-pane="code" hidden>
+      <div class="vcode">${p.code}</div>
+      <p class="sk">${tx("sketch")}</p>
+    </div>`:""}
+    <div class="vlinks">${p.appStore?`<a href="${esc(p.appStore)}" target="_blank" rel="noopener">${tx("appStore")}</a>`:""}${p.github?`<a href="${esc(p.github)}" target="_blank" rel="noopener">${tx("ghCode")}</a>`:""}</div>
+    <p class="mini">${tx("home")}</p>`;
+  if (id === "about") return `
+    <div class="vh">${icon(SYS.about.c,SYS.about.g,true)}<div><h3>${tx("aboutH")}</h3><p><i style="background:#34C759"></i>${tx("place")}</p></div></div>
+    <div class="vcode"><span class="k">struct</span> <span class="t">Eyuphan</span>: <span class="t">iOSDeveloper</span> {
+  <span class="k">let</span> base = <span class="s">"Istanbul"</span>
+  <span class="k">let</span> yearsWithSwift = <span class="n">4</span>
+  <span class="k">let</span> professional = <span class="n">2.5</span>
+  <span class="k">let</span> reach = <span class="s">"100K+ downloads"</span>
+  <span class="k">let</span> ui = [.swiftUI, .uiKit]
+  <span class="k">let</span> habits = [<span class="s">"TDD"</span>, <span class="s">"SOLID"</span>, <span class="s">"DI"</span>]
+}</div>
+    <div class="note fix" style="margin-top:10px"><b>Kuka Apps · ${lang==="tr"?"Haz 2024 – Mar 2026":"Jun 2024 – Mar 2026"}</b>${tx("kuka")}</div>
+    <div class="note fix"><b>Wookweb · ${lang==="tr"?"Oca – Haz 2024":"Jan – Jun 2024"}</b>${tx("wook")}</div>
+    <div class="note result"><b>${lang==="tr"?"Bartın Üniversitesi":"Bartın University"} · 2019 – 2023</b>${tx("uni")}</div>
+    <div class="note problem"><b>iOS Lead Essentials · 2025 – 2026</b>${tx("ile")}</div>
+    <div class="vlinks"><a href="https://academy.essentialdeveloper.com/achievements/f6edab67-c80e-4a80-b09f-533e0d1c855d" target="_blank" rel="noopener">${tx("cert")}</a></div>`;
+  if (id === "mail") return `
+    <div class="vh">${icon(SYS.mail.c,SYS.mail.g)}<div><h3>${tx("contact")}</h3><p><i style="background:#34C759"></i>${tx("replies")}</p></div></div>
+    <p class="what">${tx("lookingFor")}</p>
+    <div class="note"><b>${tx("email")}</b>${esc(CONTACT.email)}</div>
+    <div class="vlinks"><a href="mailto:${esc(CONTACT.email)}">${tx("write")}</a><a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></div>`;
+  if (id === "github") return `
+    <div class="vh">${icon(SYS.github.c,SYS.github.g)}<div><h3>GitHub</h3><p><i style="background:#34C759"></i>eyuphanakkaya</p></div></div>
+    <p class="what">${tx("ghLine")}</p>
+    <div class="vlinks"><a href="${esc(CONTACT.github)}" target="_blank" rel="noopener">${tx("ghOpen")}</a></div>`;
+  return "";
+}
+
+const view = $("view"), vb = $("vb"), home = $("home"), di = $("di"), phone = $("phone");
+let curApp = null;
+function openApp(id, from){
+  vb.innerHTML = viewHTML(id); vb.scrollTop = 0;
+  const scr = $("scr").getBoundingClientRect();
+  if (from && from.closest("#scr")) {
+    const r = from.getBoundingClientRect();
+    view.style.transformOrigin = `${r.left + r.width/2 - scr.left}px ${r.top + r.height/2 - scr.top}px`;
+  } else view.style.transformOrigin = "50% 60%";
+  view.classList.add("open"); home.classList.add("on"); phone.classList.add("live");
+  const name = PROJECTS.find(p=>p.id===id) ? PROJECTS.find(p=>p.id===id).name : (SYS[id] ? sysName(id) : "");
+  curApp = id;
+  $("diText").textContent = name; di.classList.add("wide");
+  view.setAttribute("aria-label", name);
+}
+function closeApp(){
+  view.classList.remove("open"); home.classList.remove("on"); di.classList.remove("wide");
+  curApp = null;
+  $("diText").textContent = tx("idle");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-open]");
+  if (!b) return;
+  const inPhone = !!b.closest("#scr");
+  if (!inPhone) phone.scrollIntoView({behavior: reduce?"auto":"smooth", block:"center"});
+  openApp(b.dataset.open, b);
+});
+vb.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (!t) return;
+  vb.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+  vb.querySelectorAll("[data-pane]").forEach(x => x.hidden = x.dataset.pane !== t.dataset.tab);
+});
+home.addEventListener("click", closeApp);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeApp(); });
+
+
+const tick = () => { const d = new Date(); $("clock").textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2,"0"); };
+tick(); setInterval(tick, 20000);
+
+/* ---------- Instruments memory graph ---------- */
+function unusedMemoryGraph(){ const MODES = {}, mode = "v", prog = 1, svg = null; const curve = () => 0;
+  const w = svg.clientWidth || 600, h = 300, L = 58, R = 16, T = 20, B = 34;
+  const x = t => L + t * (w - L - R), y = v => T + (1 - v / 1100) * (h - T - B);
+  const m = MODES[mode], n = 80, pts = [];
+  for (let i = 0; i <= n * prog; i++) { const t = i / n; pts.push(`${x(t).toFixed(1)},${y(Math.max(0, curve(t, m.top))).toFixed(1)}`); }
+  const grid = [0, 250, 500, 750, 1000].map(v => `<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="#3A2A23"/><text x="${L-10}" y="${y(v)+4}" text-anchor="end" fill="#8F7D75" font-size="12" font-family="JetBrains Mono, monospace">${v===1000?"1 GB":v+" MB"}</text>`).join("");
+  const last = pts[pts.length-1] || `${L},${y(0)}`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = grid +
+    `<text x="${w-R}" y="${h-10}" text-anchor="end" fill="#8F7D75" font-size="12" font-family="JetBrains Mono, monospace">${esc(tx("axis"))}</text>` +
+    (pts.length > 1 ? `<polygon points="${x(0)},${y(0)} ${pts.join(" ")} ${last.split(",")[0]},${y(0)}" fill="${m.col}" fill-opacity=".16"/><polyline points="${pts.join(" ")}" fill="none" stroke="${m.col}" stroke-width="3" stroke-linejoin="round"/>` : "") +
+    `<circle cx="${last.split(",")[0]}" cy="${last.split(",")[1]}" r="5" fill="${m.col}"/>`;
+}
+function unusedSetMode(k){ let mode, prog, raf = 0; const draw = () => {};
+  mode = k;
+  ["v","p","l"].forEach(j => $("m-"+j).setAttribute("aria-pressed", j===k ? "true" : "false"));
+  $("peak").textContent = tx(MODES[k].k)[0]; $("peak").style.color = MODES[k].col; $("peakNote").textContent = tx(MODES[k].k)[1];
+  cancelAnimationFrame(raf);
+  if (reduce) { prog = 1; draw(); return; }
+  const t0 = performance.now();
+  const step = now => { prog = Math.min(1, (now - t0) / 1400); draw(); if (prog < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+
+
+/* ---------- Architecture swaps ---------- */
+const SW = {
+  ui:{ el:"p-ui", opts:["SwiftUI","UIKit"] },
+  data:{ el:"p-data", opts:["Firebase","REST API","Local cache"] },
+  test:{ el:null }
+};
+const ok = $("ok"); let okT = 0;
+function flashOk(text){ ok.textContent = text; ok.classList.add("on"); clearTimeout(okT); okT = setTimeout(() => ok.classList.remove("on"), 2200); }
+function swap(key){
+  if (key === "test") {
+    const pairs = [["p-ui","XCTest"],["p-data","FeedStoreSpy"],["p-notif","SchedulerSpy"]];
+    pairs.forEach(([id, txt]) => { const el = $(id); el.dataset.prev = el.dataset.prev || el.textContent; el.textContent = txt; el.classList.add("swap"); });
+    flashOk(tx("okTest"));
+    setTimeout(() => pairs.forEach(([id]) => { const el = $(id); el.textContent = el.dataset.prev; delete el.dataset.prev; el.classList.remove("swap"); }), 2400);
+    return;
+  }
+  const s = SW[key], el = $(s.el);
+  const i = (s.opts.indexOf(el.textContent) + 1) % s.opts.length;
+  el.textContent = s.opts[i]; el.classList.add("swap");
+  setTimeout(() => el.classList.remove("swap"), 500);
+  flashOk(tx("ok"));
+}
+
+
+/* GH_DATA:start — updated weekly by a scheduled task; keep these markers */
+const GH = { total: 1937, start: "2025-12-21", updated: "2026-12-20", levels: "01211110111000021001001002101003110033221001010001221120012222002212102434434131231312222000232340123221002242200433310133212001012220222100010212101010110010000110200000000000222120033442000022100111100010101000011112120120111111000123210130023220123011310100100000100000010001011100111210001121001111011110000001111110000000000000110011000000000000000101011000000" };
+/* GH_DATA:end */
+const GH_REPOS = [
+  ["UIKIT-XCTest-CI-StoreApp", "UIKit · XCTest · CI"],
+  ["UIKIT-XCTest-CI-NewsApp", "UIKit · XCTest · CI"],
+  ["SwiftUI-ToDoList", "SwiftUI"],
+  ["EssentialFeed-Starter-Project", "TDD · Clean Architecture"]
+];
+function renderGH(){
+  $("ghN").textContent = GH.total.toLocaleString(lang === "tr" ? "tr-TR" : "en-US");
+  const pad = new Date(GH.start + "T00:00:00Z").getUTCDay();
+  $("ghG").innerHTML = '<i class="pad"></i>'.repeat(pad) + [...GH.levels].map(l => `<i class="l${l}"></i>`).join("");
+  const d = new Date(GH.updated + "T12:00:00Z").toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day:"numeric", month:"long", year:"numeric" });
+  $("ghUp").textContent = (lang === "tr" ? "Haftalık güncellenir · son: " : "Updated weekly · last: ") + d;
+  $("ghR").innerHTML = GH_REPOS.map(([n, t]) => `<li><a href="https://github.com/eyuphanakkaya/${esc(n)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join("");
+  const sc = $("ghSc"); sc.scrollLeft = sc.scrollWidth;
+}
+
+/* ---------- timeline ---------- */
+function renderLog(){
+  $("gitlog").innerHTML = LOG.map((c, i) => {
+    const L = lang === "tr" ? Object.assign({}, c, LOG_TR[i]) : c;
+    return `
+  <li class="${c.head?"head":""}"><i aria-hidden="true"></i><div>
+    <span class="wh">${esc(L.w)}</span>
+    <b>${esc(L.m)}</b>
+    <p>${esc(L.d)}</p></div></li>`; }).join("");
+}
+
+/* ---------- contact ---------- */
+function renderLinks(){
+  $("links").innerHTML = [
+    [tx("email"), CONTACT.email, "mailto:" + CONTACT.email],
+    ["LinkedIn", CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""), CONTACT.linkedin],
+    ["GitHub", CONTACT.github.replace(/^https?:\/\//,""), CONTACT.github]
+  ].map(([l,v,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(l)}</span><small>${esc(v)}</small></a></li>`).join("");
+}
+
+/* ---------- CV popup ---------- */
+const cvm = $("cvm");
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-cv]")) { try { cvm.showModal(); } catch (err) { cvm.setAttribute("open", ""); } }
+});
+$("cvmX").addEventListener("click", () => cvm.close());
+const cvPre = () => ["cv/page-1.webp","cv/page-2.webp"].forEach(u => { const im = new Image(); im.src = u; });
+if (document.readyState === "complete") setTimeout(cvPre, 1500); else addEventListener("load", () => setTimeout(cvPre, 1500));
+cvm.addEventListener("click", e => { if (e.target === cvm) cvm.close(); });
+
+/* ---------- terminal ---------- */
+const out = $("out");
+const print = (cmd, html) => { out.insertAdjacentHTML("beforeend", `<div><span class="p">›</span> ${esc(cmd)}</div><div class="r">${html}</div>`); out.scrollTop = out.scrollHeight; };
+const CMD = {
+  whoami: () => print("eyuphan.whoami()", `"${esc(tx("whoami"))}"`),
+  stack: () => print("eyuphan.stack", `["Swift", "SwiftUI", "UIKit", "async/await", "Alamofire", "Socket.IO", "Firebase", "Core Data", "RevenueCat", "XCTest", "GitHub Actions"]`),
+  email: () => {
+    const done = msg => print("eyuphan.copyEmail()", msg);
+    try { navigator.clipboard.writeText(CONTACT.email).then(() => done(`"${esc(CONTACT.email)}" ${tx("copied")}`), () => done(`"${esc(CONTACT.email)}"`)); }
+    catch (e) { done(`"${esc(CONTACT.email)}"`); }
+  },
+  hire: () => print("eyuphan.hire()", esc(tx("hire")).replace("{e}", `<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`).replace("{l}", `<a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`))
+};
+$("cmds").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) CMD[b.dataset.c](); });
+$("yr").textContent = new Date().getFullYear();
+
+/* ---------- language ---------- */
+const TR_STATIC = {"ghH": "GitHub'da", "ghT": "son bir yılda katkı", "ghBtn": "GitHub profilime git", "ghLess": "Az", "ghMore": "Çok", "gCv": "CV'mi görüntüle", "mDl": "PDF olarak indir", "nApps": "Uygulamalar", "nInst": "Instruments", "nArch": "Mimari", "nCv": "CV", "nLog": "Yolculuk", "nCt": "İletişim", "hHi": "iOS rollerine açığım · İstanbul veya uzaktan", "hRole": "iOS geliştirici.", "hLede": "2,5+ yıldır, 100 bin+ indirmeli bir uygulama dahil, canlı iOS uygulamaları geliştiriyorum. Swift'i Clean Architecture ve testlerle yazıyorum, kendi uygulamalarımı da App Store'da yayınlıyorum. Bu sayfa da onlardan biri gibi yapıldı: telefon çalışıyor, bir uygulamaya dokun.", "hBtn1": "İletişime geç", "hBtn2": "CV'mi görüntüle", "hHint": "Her ikon, o uygulamanın arkasındaki hikâyeyi açıyor", "wA": "İstanbul", "wB": "App Store'da 5 uygulama", "wC": "2,5+ yıl Swift · 100 bin+ indirmeli uygulama", "aH": "Telefondaki uygulamalar ve her birinin bana öğrettikleri.", "aL": "Her proje, karşılaştığım gerçek bir sorunu, onu nasıl çözdüğümü ve neyin değiştiğini anlatıyor. Birini seç, yukarıdaki telefonda açılsın.", "iH": "Bir gigabaytı yiyen film ekranı.", "iL": "Mova'da film API'si bazen binlerce oyuncu döndürüyor. Hepsini aynı anda çizmek detay ekranını yaklaşık 1 GB'a çıkardı. Üç denememin arasında geçiş yap ve ne olduğunu izle.", "iV": "VStack, tüm kadro", "iCap": "Tepe değerler Xcode ölçümlerimden; eğrinin şekli temsilidir.", "rH": "Bir uygulamayı nasıl yapılandırıyorum.", "rL": "İş kuralları çekirdekte durur; SwiftUI, UIKit ya da Firebase'den haberleri yoktur. Böylece bir ekranı, API'yi ya da SDK'yı uygulamayı baştan yazmadan değiştirebilirim.", "y1": "SwiftUI ve UIKit ekranları. Durumu gösterir, dokunuşları iletir; o kadar.", "y2": "View model'ler ve presenter'lar domain verisini ekranda görünene çevirir.", "y3": "API'ler, depolama ve SDK'lar; her biri bir protokolün arkasında, değiştirilebilir ve testte taklit edilebilir.", "y4": "Saf Swift ile modeller ve use case'ler. Hiçbir framework'ü import etmez, kenarlar değişince yerinden oynamaz.", "yCap": "Bağımlılıklar aşağıya, domain'e doğru akar; domain hiçbir şeye bağlı değildir.", "r1b": "Bağımlılıklar içe bakar", "r1s": "Sınırlarda protokoller, hepsi bir composition root'ta bağlanır. Firebase ve RevenueCat gibi SDK'lar kenarda kalır.", "r2b": "Özellikler birikmeden testler", "r2s": "View model'ler ve ağ katmanı erkenden unit test alır, CI da her push'ta çalıştırır.", "r3b": "Önce incele, anlaş, sonra yap", "r3s": "Kodu incelerim, bir plan üzerinde anlaşırım ve küçük adımlarla uygularım; yapay zekâ araçlarıyla çalışırken de.", "gH": "Buraya nasıl geldim.", "gL": "Üniversiteden kendi uygulamalarıma, en yenisi en üstte.", "cH": "iOS geliştirici mi arıyorsunuz?", "cL": "İstanbul'da ofisten ya da hibrit, veya tamamen uzaktan rollere açığım. En hızlı ulaşım e-posta.", "fT": "Elle yapıldı, şablon yok. Telefona dokun ↑"};
+const EN_STATIC = {};
+document.querySelectorAll("[data-i]").forEach(el => { EN_STATIC[el.dataset.i] = el.innerHTML; });
+function applyLang(l, first){
+  lang = l;
+  try { localStorage.setItem("ea-lang", l); } catch (e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const v = l === "tr" ? TR_STATIC[el.dataset.i] : EN_STATIC[el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  $("l-en").setAttribute("aria-pressed", l === "en"); $("l-tr").setAttribute("aria-pressed", l === "tr");
+  renderApps(); renderLog(); renderGH(); renderLinks();
+  if (curApp) { vb.innerHTML = viewHTML(curApp); const nm = PROJECTS.find(p=>p.id===curApp) ? PROJECTS.find(p=>p.id===curApp).name : sysName(curApp); $("diText").textContent = nm; }
+  else $("diText").textContent = tx("idle");
+  if (first) print("let eyuphan = Eyuphan()", tx("ready"));
+}
+$("l-en").addEventListener("click", () => applyLang("en"));
+$("l-tr").addEventListener("click", () => applyLang("tr"));
+applyLang(lang, true);
+}
+
+</script>
+</body>
+</html>

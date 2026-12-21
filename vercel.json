@@ -1,0 +1,15 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/en", "destination": "/index.html" },
+    { "source": "/tr", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/EyuphanAkkayaCV_EN.pdf", "destination": "/Eyuphan_Akkaya_CV.pdf", "permanent": false },
+    { "source": "/EyuphanAkkayaCV_En.pdf", "destination": "/Eyuphan_Akkaya_CV.pdf", "permanent": false },
+    { "source": "/EyuphanAkkayaCV_TR.pdf", "destination": "/Eyuphan_Akkaya_CV.pdf", "permanent": false }
+  ]
+}
